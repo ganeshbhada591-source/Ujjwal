@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Surprise 🎉</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f0f8ff;
+  }
+
+  .page {
+    display: none;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .active {
+    display: flex;
+  }
+
+  h1, h2, p {
+    margin: 10px 0;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #ff7f50;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+  <h1>Click for something special! 🎁</h1>
+  <button onclick="showPage2()">Click Me</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+  <h2>🎉 You made it! 🎉</h2>
+  <p>👦 You are a boy.</p>
+  <p>💪 You are doing great.</p>
+  <p>🔥 Keep it up.</p>
+  <p🌞>🌟 Have a nice day!</p>
+</div>
+
+<!-- Confetti Script -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+function showPage2() {
+  // Hide page 1 and show page 2
+  document.getElementById('page1').classList.remove('active');
+  document.getElementById('page2').classList.add('active');
+
+  // Confetti animation
+  confetti({
+    particleCount: 150,
+    spread: 70,
+    origin: { y: 0.6 }
+  });
+}
+</script>
+
+</body>
+</html>
